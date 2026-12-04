@@ -35,3 +35,4 @@ devenv.local.yaml
 .pre-commit-config.yaml
 
 *.secret.json
+*.redb

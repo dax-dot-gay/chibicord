@@ -61,12 +61,21 @@ nestify::nest! {
     #[getset(get_clone = "pub")]*
     #[serde(default)]*
     pub struct Config {
+        /// Path to database
+        /// REQUIRED
+        database: Option<String>,
+
         /// Discord connection config
         discord: pub struct ConfigDiscord {
             /// Discord API token
             /// REQUIRED
             #[serde(skip_serializing_if = "Option::is_none")]
-            token: Option<String>
+            token: Option<String>,
+
+            /// Whether to start in sharded mode
+            /// If `true`, uses automatic sharding
+            #[serde(skip_serializing_if = "std::ops::Not::not")]
+            shard: bool
         },
 
         /// Chibisafe connection config
@@ -169,6 +178,7 @@ impl Config {
         require_field!(extracted[discord.token]);
         require_field!(extracted[chibisafe.token]);
         require_field!(extracted[chibisafe.url]);
+        require_field!(extracted[database]);
 
         Ok(extracted)
     }
