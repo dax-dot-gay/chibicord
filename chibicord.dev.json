@@ -1,0 +1,8 @@
+{
+  "quotas": {
+    "default_user": "4GiB",
+    "default_server": "128GiB",
+    "default_user_file": "4GiB",
+    "default_server_file": "4GiB"
+  }
+}

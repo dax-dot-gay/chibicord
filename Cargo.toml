@@ -5,16 +5,22 @@ edition = "2024"
 
 [dependencies]
 anyhow = "1.0.105"
+bytesize = { version = "2.7.0", features = ["serde"] }
 chrono = { version = "0.4.45", features = ["serde"] }
 clap = { version = "4.6.10", features = ["cargo", "derive"] }
+clap-verbosity-flag = "3.0.4"
+convert_case = "0.12.0"
 fern = { version = "0.7.1", features = ["chrono", "colored"] }
-figment = { version = "0.10.19", features = ["env", "toml"] }
+figment = { version = "0.10.19", features = ["env", "json"] }
+getset = "0.1.7"
 log = { version = "0.4.35", features = ["kv", "serde", "std"] }
-ormlite = { version = "0.25.0", features = ["uuid", "chrono", "json", "sqlite"] }
+nestify = "0.3.3"
 parking_lot = { version = "0.13.0", features = ["arc_lock", "send_guard", "serde"] }
+reqwest = { version = "0.13.5", features = ["json", "query", "gzip", "cookies", "stream", "multipart", "form"] }
+rouchdb = "0.5.1"
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
-serenity = "0.12.5"
+serenity = { version = "0.12.5", features = ["full", "interactions_endpoint"] }
 thiserror = "2.0.21"
 thiserror-ext = "0.3.0"
 tokio = { version = "1.54.1", features = ["full"] }
